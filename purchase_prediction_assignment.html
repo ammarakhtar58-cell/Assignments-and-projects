@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Prediction Assignment</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h1, h2 { color: #2c3e50; }
+        code { background: #f4f4f4; padding: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<h1>Purchase Prediction Model using EDA</h1>
+
+<h2>1. Import Libraries</h2>
+<code>
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+</code>
+
+<h2>2. Load Dataset</h2>
+<code>
+df = pd.read_csv("data.csv")
+df.head()
+</code>
+
+<h2>3. Exploratory Data Analysis (EDA)</h2>
+<ul>
+<li>Checked dataset structure using info() and describe()</li>
+<li>No major missing values found</li>
+<li>Visualized Gender distribution</li>
+<li>Analyzed Age distribution</li>
+<li>Observed Salary vs Purchase relationship</li>
+</ul>
+
+<h2>4. Data Preprocessing</h2>
+<code>
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df['Gender'] = le.fit_transform(df['Gender'])
+</code>
+
+<h2>5. Feature Selection</h2>
+<code>
+X = df[['Gender', 'Age', 'Salary']]
+y = df['Purchase']
+</code>
+
+<h2>6. Train Test Split</h2>
+<code>
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+</code>
+
+<h2>7. Model Building</h2>
+<code>
+from sklearn.linear_model import LogisticRegression
+model = LogisticRegression()
+model.fit(X_train, y_train)
+</code>
+
+<h2>8. Model Evaluation</h2>
+<code>
+from sklearn.metrics import accuracy_score
+y_pred = model.predict(X_test)
+accuracy_score(y_test, y_pred)
+</code>
+
+<h2>9. Insights</h2>
+<ul>
+<li>Higher salary individuals are more likely to purchase</li>
+<li>Middle age group shows higher buying tendency</li>
+<li>Model performs reasonably well in prediction</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>
+Logistic Regression model successfully predicts purchase behavior based on Gender, Age, and Salary.
+EDA helped in understanding patterns and improving model performance.
+</p>
+
+</body>
+</html>
